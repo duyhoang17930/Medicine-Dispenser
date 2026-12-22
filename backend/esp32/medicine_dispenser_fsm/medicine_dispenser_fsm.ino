@@ -10,8 +10,8 @@
 #include <freertos/task.h>
 
 // ==================== CẤU HÌNH ====================
-#define WIFI_SSID     "Rẹt"
-#define WIFI_PASSWORD "05012005"
+#define WIFI_SSID     "YOUR_WIFI_SSID"
+#define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
 #define MQTT_SERVER   "172.20.10.3"
 #define MQTT_PORT    1883
 #define MQTT_USERNAME ""
