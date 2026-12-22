@@ -1,29 +1,34 @@
-# Hộp Thuốc Thông Minh - Setup Guide
+<p align="center">
+  <img src=".github/assets/banner.svg" alt="Hộp Thuốc Thông Minh: phát thuốc từ web hoặc giọng nói, qua MQTT tới ESP32" width="100%">
+</p>
 
-## Tổng quan hệ thống
+<p align="center">
+  <img src="https://img.shields.io/badge/React-18-149ECA?style=flat-square&logo=react&logoColor=white" alt="React 18">
+  <img src="https://img.shields.io/badge/Node.js-18%2B-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 18+">
+  <img src="https://img.shields.io/badge/ESP32-WROOM--32-E7352C?style=flat-square&logo=espressif&logoColor=white" alt="ESP32 WROOM-32">
+  <img src="https://img.shields.io/badge/MQTT-Mosquitto-3C5280?style=flat-square&logo=eclipsemosquitto&logoColor=white" alt="MQTT Mosquitto">
+  <img src="https://img.shields.io/badge/MySQL-8-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL 8">
+</p>
 
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=react,nodejs,express,mysql,arduino,py" alt="Built with react, nodejs, express, mysql, arduino, py">
+</p>
+
+Hộp thuốc tự động có hai ngăn: ra lệnh từ trang web hoặc bằng giọng nói, ESP32 quay động cơ để thả thuốc và báo trạng
+thái về ngay trên màn hình.
+
+## 🧭 Tổng quan hệ thống
+
+```mermaid
+flowchart LR
+  W["Web React<br/>:3001"] --> B["Backend Node.js<br/>:3000"]
+  V["Điều khiển giọng nói"] --> B
+  B <--> D[("MySQL")]
+  B <--> M{{"MQTT broker<br/>:1883"}}
+  M <--> E["ESP32<br/>động cơ, cảm biến"]
 ```
-┌─────────────┐     ┌─────────────┐     ┌─────────────┐
-│   Frontend  │────▶│   Backend  │────▶│  ESP32 IoT  │
-│  React Web  │     │  Node.js   │     │  Device    │
-│  :3001      │     │  :3000     │     │  MQTT      │
-└─────────────┘     └─────────────┘     └─────────────┘
-       │                   │                   │
-       │            ┌──────┴──────┐            │
-       │            │             │            │
-       │       ┌────▼────┐  ┌───▼────┐ ┌───▼────┐
-       │       │  MySQL   │  │  MQTT  │ │ Voice  │
-       │       │ Database │  │ Broker │ │  API   │
-       │       └─────────┘  └────────┘ └────────┘
-       │
-       │         ┌──────────────────────────┐
-       │         │    Voice Control        │
-       │         │  (Web Speech API)      │
-       │         └──────────────────────────┘
-─────────────────────────────────────────────────
-```
 
-## Yêu cầu hệ thống
+## 📋 Yêu cầu hệ thống
 
 - **Node.js**: 18+ (khuyến nghị 20 LTS)
 - **MySQL**: 8.0+ (hoặc MySQL local)
@@ -31,7 +36,7 @@
 - **Python**: 3.8+ (cho voice-control.py)
 - **ESP32**: Board ESP32-WROOM-32
 
-## Cài đặt từng bước
+## 🔧 Cài đặt từng bước
 
 ### Bước 1: Cài đặt MQTT Broker
 
@@ -79,8 +84,6 @@ mosquitto_sub -t "test"
 mosquitto_pub -t "test" -m "hello"
 ```
 
----
-
 ### Bước 2: Cài đặt MySQL Database
 
 #### Windows (sử dụng XAMPP - khuyến nghị)
@@ -98,8 +101,6 @@ mosquitto_pub -t "test" -m "hello"
 #### Tạo Database
 
 Chạy file backend/database/schema.sql
-
----
 
 ### Bước 3: Cài đặt Backend
 
@@ -143,8 +144,6 @@ node server.js
 
 Backend chạy tại: `http://localhost:3000`
 
----
-
 ### Bước 4: Cài đặt Frontend
 
 ```bash
@@ -164,8 +163,6 @@ npm start
 ```
 
 Frontend chạy tại: `http://localhost:3001`
-
----
 
 ### Bước 5: Cài đặt ESP32 (Hardware)
 
@@ -220,8 +217,6 @@ const char* MQTT_SERVER = "192.168.1.X";  // IP của máy chạy MQTT
 # Nạp code vào ESP32
 ```
 
----
-
 ### Bước 6: Voice Control (Tùy chọn)
 
 ```bash
@@ -232,9 +227,7 @@ pip install pyaudio openai whisper
 python voice-control.py --server
 ```
 
----
-
-## Kiểm tra hệ thống
+## ✅ Kiểm tra hệ thống
 
 ### 1. Kiểm tra MQTT
 ```bash
@@ -264,9 +257,7 @@ Mở trình duyệt tại: `http://localhost:3001`
 - Nhấn nút "Phát Thuốc Ho" / "Phát Thuốc Sốt"
 - Xem log cập nhật realtime
 
----
-
-## Chạy nhanh (Quick Start)
+## 🚀 Chạy nhanh (Quick Start)
 
 ```bash
 # 1. Khởi động MQTT
@@ -285,9 +276,7 @@ cd frontend && npm start
 http://localhost:3001
 ```
 
----
-
-## Cấu trúc dự án
+## 📁 Cấu trúc dự án
 
 ```
 Medicine-Dispenser/
@@ -312,15 +301,13 @@ Medicine-Dispenser/
 └── .gitignore
 ```
 
----
-
-## Thông tin thêm
+## 🔗 Thông tin thêm
 
 - **Backend API**: `http://localhost:3000`
 - **Frontend**: `http://localhost:3001`
 - **MQTT**: `mqtt://localhost:1883`
 - **Database**: `localhost:3306`
 
-## License
+## 📄 License
 
 MIT
